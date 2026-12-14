@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-D2cyxMDC.js"></script>
+    <script type="module" crossorigin src="./assets/index-_ymg7E4f.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-80AWZP6U.css">
   </head>
   <body>
@@ -137,6 +137,10 @@
           <label title="Ver la otra mitad"><input id="seccion-invertir" type="checkbox" /> Al revés</label>
           <button id="seccion-quitar" type="button">Quitar</button>
         </div>
+        <div id="barra-enderezada" class="seccion arriba" hidden>
+          <span id="enderezada-texto"></span>
+          <button id="enderezada-listo" type="button" class="principal">Listo, inclinar de nuevo</button>
+        </div>
         <div id="editando" class="editando" hidden>Editando <b></b> · Esc o clic afuera para salir</div>
         <div id="tactil" class="tactil" aria-label="Teclas para el dedo">
           <button data-tecla="esc" title="Cancelar lo que estás haciendo o salir del mueble (Esc)">Esc</button>
@@ -219,6 +223,7 @@
             <label>Alrededor del eje <select id="eje-inclinar"><option value="0">rojo</option><option value="1">verde</option><option value="2" selected>azul</option></select></label>
             <label><input id="grados-inclinar" inputmode="decimal" value="15" /> grados</label>
             <button type="button" data-accion="inclinar" title="Gira cada pieza elegida sobre su centro. 0 la pone derecha. En Cortes sigue igual: se corta derecha">Inclinar</button>
+            <button type="button" data-accion="enderezar" title="La pone derecha un rato para dibujar encima (placas, agujeros, cotas). Al terminar, todo lo nuevo se inclina con ella">Dibujar encima</button>
           </fieldset>
           <fieldset id="solidos" class="forma" hidden>
             <legend>Sólidos <small>queda la primera que elegiste</small></legend>
