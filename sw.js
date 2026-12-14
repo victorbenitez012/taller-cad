@@ -1,7 +1,7 @@
 // Taller CAD: service worker armado solo (no editar, sale de src/nucleo/instalable.ts)
-const CACHE = "taller-cad-ysp4ck";
+const CACHE = "taller-cad-kod098";
 const PREFIJO = "taller-cad-";
-const ARCHIVOS = ["./","./assets/index-DkS45M-b.js","./assets/index-Bd8TkY6B.css","./icono-180.png","./icono-192.png","./icono-512.png","./icono-maskable-512.png","./manifest.webmanifest"];
+const ARCHIVOS = ["./","./assets/index-Cjzqn6dx.js","./assets/__vite-browser-external-dHOYXvWo.js","./assets/manifold-C-C6TzSS.js","./assets/manifold-DloR7K4w.js","./assets/rolldown-runtime-Dl_DZoUm.js","./assets/index-Bd8TkY6B.css","./assets/manifold-BjgfFrW-.wasm","./icono-180.png","./icono-192.png","./icono-512.png","./icono-maskable-512.png","./manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });

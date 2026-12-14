@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-DkS45M-b.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cjzqn6dx.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Bd8TkY6B.css">
   </head>
   <body>
@@ -198,6 +198,13 @@
             <label>Alrededor del eje <select id="eje-inclinar"><option value="0">rojo</option><option value="1">verde</option><option value="2" selected>azul</option></select></label>
             <label><input id="grados-inclinar" inputmode="decimal" value="15" /> grados</label>
             <button type="button" data-accion="inclinar" title="Gira cada pieza elegida sobre su centro. 0 la pone derecha. En Cortes sigue igual: se corta derecha">Inclinar</button>
+          </fieldset>
+          <fieldset id="solidos" class="forma" hidden>
+            <legend>Sólidos <small>queda la primera que elegiste</small></legend>
+            <button type="button" data-accion="solido-unir" title="Junta las piezas en una sola forma (mismo espesor y a la misma altura). Se puede deshacer">Unir</button>
+            <button type="button" data-accion="solido-restar" title="Le saca a la primera la forma de las otras (que tienen que atravesarla) y borra las otras">Restar</button>
+            <button type="button" data-accion="solido-recortar" title="Como Restar, pero las otras piezas se quedan">Recortar</button>
+            <button type="button" data-accion="solido-intersectar" title="Deja solo la parte de la primera que comparte con las otras">Intersectar</button>
           </fieldset>
           <span>Girar 90°</span>
           <button data-eje="0" title="Alrededor del eje rojo (Shift: al revés)"><i class="x"></i>Rojo</button>
