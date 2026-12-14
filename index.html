@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-eax1mWaz.js"></script>
+    <script type="module" crossorigin src="./assets/index-MIch5CmB.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Bd8TkY6B.css">
   </head>
   <body>
@@ -182,6 +182,16 @@
             <label>Redondear esquinas, radio <input id="radio-forma" inputmode="decimal" placeholder="5" /></label>
             <button type="button" data-accion="redondear" title="Redondea las esquinas de la cara grande (en una L, también la de adentro). Se puede deshacer">Redondear</button>
             <button type="button" data-accion="quitarforma" title="Vuelve a ser un rectángulo del tamaño de la caja que la envuelve">Volver a rectángulo</button>
+          </fieldset>
+          <fieldset id="ranura" class="forma">
+            <legend>Ranura o rebaje <small id="texto-ranura"></small></legend>
+            <label>Cara <select id="cara-ranura"></select></label>
+            <label>A lo largo del eje <select id="largo-ranura"></select></label>
+            <label>Desde el borde <select id="borde-ranura"></select> a <input id="distancia-ranura" inputmode="decimal" /></label>
+            <label>Ancho <input id="ancho-ranura" inputmode="decimal" /> profundidad <input id="prof-ranura" inputmode="decimal" /></label>
+            <button type="button" data-accion="ranura" title="Canaleta de punta a punta sobre esa cara, sin atravesar la placa (por ejemplo para el fondo). Se puede deshacer">Hacer ranura</button>
+            <button type="button" data-accion="rebaje" title="Escalón en el borde elegido, con ese ancho y profundidad (por ejemplo donde apoya el fondo por detrás)">Rebaje</button>
+            <button type="button" data-accion="quitarranuras" title="Saca todas las ranuras y rebajes de las piezas elegidas">Quitar ranuras</button>
           </fieldset>
           <fieldset id="inclinar" class="forma">
             <legend>Inclinar <small id="texto-inclinar"></small></legend>
