@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-CqYoUuJH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DznepJn5.css">
+    <script type="module" crossorigin src="./assets/index-g73WNz5l.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-UnfKK7QZ.css">
   </head>
   <body>
     <header id="barra">
@@ -87,6 +87,7 @@
         <label class="material-actual" title="Material de la herramienta Placa (L)">Material
           <select id="material-actual"></select>
         </label>
+        <button data-accion="mismateriales" title="Agregar materiales propios (nombre, espesor y color)">Mis materiales</button>
       </nav>
       <input type="file" id="archivo" accept=".tcad,.json,application/json" hidden />
     </header>
@@ -349,6 +350,23 @@
         <button data-accion="cerrarcomplementos" class="cerrar">Cerrar</button>
       </div>
       <input type="file" id="archivo-complemento" accept=".js,.mjs,text/javascript" hidden />
+    </dialog>
+
+    <dialog id="dialogo-materiales" aria-labelledby="titulo-materiales">
+      <h2 id="titulo-materiales">Mis materiales</h2>
+      <p class="suave">Sumá las placas que usás y no están en la lista. Quedan en este navegador y viajan con el archivo y el link cuando alguna pieza las usa.</p>
+      <ul id="lista-materiales" class="lista-complementos"></ul>
+      <form id="form-material" class="form-material">
+        <label>Nombre <input id="material-nombre" maxlength="60" autocomplete="off" placeholder="Melamina negra 18 mm" /></label>
+        <label><span id="material-espesor-texto">Espesor (cm)</span> <input id="material-espesor" inputmode="decimal" autocomplete="off" placeholder="1,8" /></label>
+        <label>Color <input id="material-color" type="color" value="#8a6b4a" /></label>
+        <label class="casilla"><input id="material-veta" type="checkbox" /> Tiene veta (dibujo de madera)</label>
+        <p id="material-error" class="aviso" hidden></p>
+        <div class="botones-cortes">
+          <button type="submit" class="principal">Agregar</button>
+          <button type="button" data-accion="cerrarmateriales" class="cerrar">Cerrar</button>
+        </div>
+      </form>
     </dialog>
 
     <dialog id="dialogo-bienvenida" aria-labelledby="titulo-bienvenida">
