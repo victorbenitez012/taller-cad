@@ -1,7 +1,7 @@
 // Taller CAD: service worker armado solo (no editar, sale de src/nucleo/instalable.ts)
-const CACHE = "taller-cad-pwp4qc";
+const CACHE = "taller-cad-506z5h";
 const PREFIJO = "taller-cad-";
-const ARCHIVOS = ["./","./assets/index-CBfQigMT.js","./assets/__vite-browser-external-dHOYXvWo.js","./assets/manifold-CtUAZIqY.js","./assets/manifold-DloR7K4w.js","./assets/rolldown-runtime-Dl_DZoUm.js","./assets/index-DznepJn5.css","./assets/manifold-BjgfFrW-.wasm","./complemento-ejemplo.js","./complementos-LEEME.txt","./icono-180.png","./icono-192.png","./icono-512.png","./icono-maskable-512.png","./manifest.webmanifest"];
+const ARCHIVOS = ["./","./assets/index-CPzh6vd0.js","./assets/__vite-browser-external-dHOYXvWo.js","./assets/manifold-DloR7K4w.js","./assets/manifold-DybzlpHv.js","./assets/rolldown-runtime-Dl_DZoUm.js","./assets/index-DznepJn5.css","./assets/manifold-BjgfFrW-.wasm","./complemento-ejemplo.js","./complementos-LEEME.txt","./icono-180.png","./icono-192.png","./icono-512.png","./icono-maskable-512.png","./manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });
