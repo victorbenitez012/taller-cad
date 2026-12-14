@@ -6,9 +6,13 @@
     <meta name="theme-color" content="#2b2824" />
     <meta name="description" content="Taller CAD: modelado 3D gratis para muebles, en el navegador." />
     <title>Taller CAD</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icono-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-D_ODk62o.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1clZgKe5.css">
+    <script type="module" crossorigin src="./assets/index-BOjyVhw0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BGyuD4QK.css">
   </head>
   <body>
     <header id="barra">
@@ -28,6 +32,7 @@
             <button data-exportar="dxf" title="Cada pieza acostada y en fila, una capa por material">DXF (CNC, piezas planas)</button>
           </div>
         </div>
+        <button data-accion="compartir" title="Link con el modelo adentro, para mandar por WhatsApp o mail">Compartir</button>
         <span class="sep"></span>
         <button data-accion="deshacer" title="Deshacer (Ctrl+Z)">Deshacer</button>
         <button data-accion="rehacer" title="Rehacer (Ctrl+Y)">Rehacer</button>
@@ -50,6 +55,7 @@
         </div>
         <span class="sep"></span>
         <button data-accion="despiece" aria-pressed="false" title="Separar las piezas para ver cómo se arma (solo para mirar)">Despiece</button>
+        <button data-accion="conclaude" title="Contale a Claude qué mueble querés y pegá acá lo que te responde: Taller CAD lo arma">Con Claude</button>
         <button data-accion="plantillas" title="Armar un mueble entero cargando medidas (alacena, bajo mesada, placard…)">Plantillas</button>
         <label class="material-actual" title="Agrega un herraje al lado de lo elegido (no va a la lista de cortes, suma al presupuesto)">Herraje
           <select id="agregar-herraje"><option value="">Agregar…</option></select>
@@ -57,10 +63,14 @@
         <button data-accion="cortes" title="Lista de cortes: piezas, medidas y cantidades">Cortes</button>
         <button data-accion="presupuesto" title="Cuántas placas comprar y cuánto sale">Presupuesto</button>
         <button data-accion="planos" title="Planos con frente, planta y lateral acotados + lista de cortes y presupuesto, para imprimir o guardar en PDF (lo elegido, o todo)">Planos</button>
+        <button data-accion="instalar" hidden title="Instalar Taller CAD como una app: ícono propio y anda sin internet">Instalar</button>
         <button data-accion="bienvenida" title="Ejemplos para empezar y atajos de teclado">Ayuda</button>
         <a class="cafe" data-icono="cafe" href="https://cafecito.app/victorbenitez012" target="_blank" rel="noopener" title="¿Te sirvió? Invitame un cafecito">Cafecito</a>
         <label class="material-actual" title="Unidad para ver y escribir medidas (también podés escribir 18mm, 0,6m o 3/4&quot; sin cambiarla)">Unidad
           <select id="unidad"></select>
+        </label>
+        <label class="material-actual" title="Idioma de la página">Idioma
+          <select id="idioma" data-sin-traducir></select>
         </label>
         <label class="material-actual" title="Material de la herramienta Placa (L)">Material
           <select id="material-actual"></select>
@@ -77,6 +87,11 @@
           <button data-tecla="esc" title="Cancelar lo que estás haciendo o salir del mueble (Esc)">Esc</button>
           <button data-tecla="shift" aria-pressed="false" title="Como tener Shift apretado: sumar o sacar piezas al elegir, girar al revés">Sumar</button>
           <button data-tecla="ctrl" aria-pressed="false" title="Como tener Ctrl apretado: Mover deja una copia">Copiar</button>
+          <span id="ejes-tactil" class="ejes-tactil" hidden>
+            <button data-eje-tactil="0" class="eje-rojo" aria-pressed="false" title="Mover solo por el eje rojo (como la flecha →)">Rojo</button>
+            <button data-eje-tactil="1" class="eje-verde" aria-pressed="false" title="Mover solo por el eje verde (como la flecha ←)">Verde</button>
+            <button data-eje-tactil="2" class="eje-azul" aria-pressed="false" title="Mover solo por el eje azul, para arriba y abajo (como la flecha ↑)">Azul</button>
+          </span>
         </div></section>
       <aside id="panel">
         <button id="asa" class="asa" type="button" aria-expanded="false"><span id="asa-texto">Pieza y lista de piezas</span><i aria-hidden="true"></i></button>
@@ -120,6 +135,18 @@
             <button type="button" data-cantos="todos">4 lados</button>
             <button type="button" data-cantos="ninguno">Ninguno</button>
           </fieldset>
+          <fieldset id="forma" class="forma">
+            <legend>Forma <small id="texto-forma"></small></legend>
+            <label>Redondear esquinas, radio <input id="radio-forma" inputmode="decimal" placeholder="5" /></label>
+            <button type="button" data-accion="redondear" title="Redondea las esquinas de la cara grande (en una L, también la de adentro). Se puede deshacer">Redondear</button>
+            <button type="button" data-accion="quitarforma" title="Vuelve a ser un rectángulo del tamaño de la caja que la envuelve">Volver a rectángulo</button>
+          </fieldset>
+          <fieldset id="inclinar" class="forma">
+            <legend>Inclinar <small id="texto-inclinar"></small></legend>
+            <label>Alrededor del eje <select id="eje-inclinar"><option value="0">rojo</option><option value="1">verde</option><option value="2" selected>azul</option></select></label>
+            <label><input id="grados-inclinar" inputmode="decimal" placeholder="15" /> grados</label>
+            <button type="button" data-accion="inclinar" title="Gira cada pieza elegida sobre su centro. 0 la pone derecha. En Cortes sigue igual: se corta derecha">Inclinar</button>
+          </fieldset>
           <span>Girar 90°</span>
           <button data-eje="0" title="Alrededor del eje rojo (Shift: al revés)"><i class="x"></i>Rojo</button>
           <button data-eje="1" title="Alrededor del eje verde (Shift: al revés)"><i class="y"></i>Verde</button>
@@ -148,6 +175,7 @@
       <details class="uniones">
         <summary>Perforaciones (minifix y tarugos)</summary>
         <label class="material-actual" title="Cómo se unen las placas: suma minifix y tarugos a los herrajes y al presupuesto">Uniones <select id="modo-uniones"></select></label>
+        <label class="casilla-agujeros" title="Círculos donde van los agujeros. Con el mueble armado quedan tapados, como en la realidad: se ven con Despiece o con el ojito"><input type="checkbox" id="ver-agujeros" /> Ver los agujeros en el 3D (se ven mejor con Despiece)</label>
         <ul id="cortes-uniones"></ul>
         <p id="cortes-sin-uniones" class="suave" hidden>No hay placas que apoyen de canto sobre otra (los estantes van sobre soportes y no cuentan).</p>
         <p id="cortes-nota-uniones" class="suave"></p>
@@ -200,6 +228,35 @@
       </div>
     </dialog>
 
+    <dialog id="dialogo-compartir" aria-labelledby="titulo-compartir">
+      <h2 id="titulo-compartir">Compartir por link</h2>
+      <p class="suave">El modelo viaja dentro del link y no se guarda en ningún servidor. Quien lo abra ve una copia: puede mirarla, cambiarla y sacar la lista de cortes sin tocar la tuya.</p>
+      <input id="compartir-link" readonly aria-label="Link del modelo" />
+      <p id="compartir-info" class="suave"></p>
+      <div class="botones-cortes">
+        <button data-accion="copiarlink">Copiar link</button>
+        <button data-accion="mandarlink" id="boton-mandar" hidden>Mandar…</button>
+        <span id="compartir-estado" class="suave"></span>
+        <button data-accion="cerrarcompartir" class="cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dialogo-claude" aria-labelledby="titulo-claude">
+      <h2 id="titulo-claude">Que Claude arme el mueble</h2>
+      <p class="suave">1. Contá qué querés. 2. Copiá el pedido y pegalo en Claude. 3. Pegá acá lo que te responda y tocá Armar. Se suma al lado de lo que ya tenés y se puede deshacer.</p>
+      <textarea id="claude-que" rows="3" placeholder="Ej.: alacena de 80 cm con 2 puertas y un estante, en roble. O una mesa de luz de 40 × 35 × 50 con un cajón."></textarea>
+      <div class="botones-cortes">
+        <button data-accion="copiarpedido">Copiar pedido</button>
+        <a class="boton-link" data-icono="abrirclaude" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a>
+      </div>
+      <textarea id="claude-respuesta" rows="6" placeholder="Pegá acá la respuesta de Claude (el bloque json)"></textarea>
+      <p id="claude-estado" class="suave"></p>
+      <div class="botones-cortes">
+        <button data-accion="armarreceta" class="principal">Armar</button>
+        <button data-accion="cerrarclaude" class="cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
     <dialog id="dialogo-bienvenida" aria-labelledby="titulo-bienvenida">
       <h2 id="titulo-bienvenida">Bienvenido a Taller CAD</h2>
       <p class="suave">Dibujá muebles de placa en 3D y sacá la lista de cortes y el presupuesto. Empezá con un ejemplo o con la hoja en blanco. Gratis, sin registrarse. Anda en computadora, tablet y celular.</p>
@@ -209,18 +266,21 @@
         <button data-inicio="bajomesada"><b>Bajo mesada</b><span>80 × 82 × 55 cm, zócalo</span></button>
         <button data-inicio="cajonera"><b>Cajonera</b><span>45 × 70 × 45 cm, 3 cajones</span></button>
         <button data-inicio="placard"><b>Placard</b><span>120 × 240 × 60 cm, con división</span></button>
+        <button data-inicio="claude"><b>Que lo arme Claude</b><span>Contás qué mueble querés y Claude lo arma</span></button>
         <button data-inicio="medidas"><b>Con mis medidas…</b><span>Elegís el mueble y cargás ancho, alto, estantes</span></button>
       </div>
       <h3>Atajos</h3>
       <dl class="atajos">
         <dt>Espacio</dt><dd>Seleccionar (Shift suma, recuadro elige varias)</dd>
         <dt>R · L</dt><dd>Rectángulo · Placa con el material de arriba</dd>
+        <dt>A · C</dt><dd>Línea (formas libres) · Círculo. Adentro de una placa hacen un agujero</dd>
         <dt>P</dt><dd>Empujar/Tirar una cara</dd>
         <dt>M · Q</dt><dd>Mover (Ctrl copia) · Rotar 90°</dd>
         <dt>Números + Enter</dt><dd>Medida exacta mientras dibujás o movés</dd>
         <dt>Ctrl+G</dt><dd>Hacer mueble; doble clic entra, Esc sale</dd>
         <dt>Rueda · botón medio</dt><dd>Zoom · orbitar (derecho desplaza)</dd>
         <dt>Ctrl+Z · Shift+Z</dt><dd>Deshacer · ver todo</dd>
+        <dt>Como app</dt><dd>Botón Instalar (Chrome, Edge, Android) · en iPhone: Compartir → Agregar a inicio. Después anda sin internet</dd>
         <dt>Con el dedo</dt><dd>Tocar = clic, arrastrar = dibujar o mover · dos dedos: girar y zoom · botones Esc, Sumar y Copiar abajo</dd>
       </dl>
       <div class="botones-cortes">
@@ -229,7 +289,7 @@
       </div>
     </dialog>
 
-    <div id="globo" hidden></div>
+    <div id="globo" hidden></div>
     <!-- Contador de visitas oculto y sin datos personales (hits.sh): solo en github.io, y no cuenta con ?yo=1 -->
     <p class="visitas" id="visitas"></p>
     <script>if (location.hostname.endsWith("github.io") && !/[?&]yo=1/.test(location.search) && !navigator.webdriver && (() => { try { return localStorage.getItem("no-contar-visitas") !== "1"; } catch (e) { return true; } })()) document.getElementById("visitas").innerHTML = '<img src="https://hits.sh/victorbenitez012.github.io/taller-cad.svg?label=visitas&view=total" alt="" width="1" height="1">';</script>
