@@ -2,12 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2b2824" />
     <meta name="description" content="Taller CAD: modelado 3D gratis para muebles, en el navegador." />
     <title>Taller CAD</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BCmPwE4i.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-U3VQue1c.css">
+    <script type="module" crossorigin src="./assets/index-bpTzutuL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DEjz1cQN.css">
   </head>
   <body>
     <header id="barra">
@@ -63,8 +64,14 @@
     <main id="cuerpo">
       <aside id="herramientas" aria-label="Herramientas"></aside>
       <section id="vista">
-        <div id="editando" class="editando" hidden>Editando <b></b> · Esc o clic afuera para salir</div></section>
+        <div id="editando" class="editando" hidden>Editando <b></b> · Esc o clic afuera para salir</div>
+        <div id="tactil" class="tactil" aria-label="Teclas para el dedo">
+          <button data-tecla="esc" title="Cancelar lo que estás haciendo o salir del mueble (Esc)">Esc</button>
+          <button data-tecla="shift" aria-pressed="false" title="Como tener Shift apretado: sumar o sacar piezas al elegir, girar al revés">Sumar</button>
+          <button data-tecla="ctrl" aria-pressed="false" title="Como tener Ctrl apretado: Mover deja una copia">Copiar</button>
+        </div></section>
       <aside id="panel">
+        <button id="asa" class="asa" type="button" aria-expanded="false"><span id="asa-texto">Pieza y lista de piezas</span><i aria-hidden="true"></i></button>
         <h2>Pieza</h2>
         <div id="info-vacia" class="vacio">Elegí una pieza con Seleccionar (Espacio) para ver y cambiar sus medidas.</div>
         <form id="info" hidden>
@@ -177,7 +184,7 @@
 
     <dialog id="dialogo-bienvenida" aria-labelledby="titulo-bienvenida">
       <h2 id="titulo-bienvenida">Bienvenido a Taller CAD</h2>
-      <p class="suave">Dibujá muebles de placa en 3D y sacá la lista de cortes y el presupuesto. Empezá con un ejemplo o con la hoja en blanco. Gratis, sin registrarse; por ahora anda mejor en computadora con mouse.</p>
+      <p class="suave">Dibujá muebles de placa en 3D y sacá la lista de cortes y el presupuesto. Empezá con un ejemplo o con la hoja en blanco. Gratis, sin registrarse. Anda en computadora, tablet y celular.</p>
       <div class="inicios">
         <button data-inicio="vacio"><b>Empezar vacío</b><span>Rectángulo (R) y Empujar (P), como en SketchUp</span></button>
         <button data-inicio="alacena"><b>Alacena</b><span>60 × 70 × 30 cm, 2 puertas</span></button>
@@ -196,6 +203,7 @@
         <dt>Ctrl+G</dt><dd>Hacer mueble; doble clic entra, Esc sale</dd>
         <dt>Rueda · botón medio</dt><dd>Zoom · orbitar (derecho desplaza)</dd>
         <dt>Ctrl+Z · Shift+Z</dt><dd>Deshacer · ver todo</dd>
+        <dt>Con el dedo</dt><dd>Tocar = clic, arrastrar = dibujar o mover · dos dedos: girar y zoom · botones Esc, Sumar y Copiar abajo</dd>
       </dl>
       <div class="botones-cortes">
         <span class="suave">Este cartel vuelve con el botón Ayuda. Hecho por <a href="https://victorbenitez012.github.io/" target="_blank" rel="noopener">Victor Benitez</a> · <a href="https://cafecito.app/victorbenitez012" target="_blank" rel="noopener">¿Te sirvió? Invitame un cafecito</a></span>
