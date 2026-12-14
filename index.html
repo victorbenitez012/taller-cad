@@ -7,8 +7,8 @@
     <meta name="description" content="Taller CAD: modelado 3D gratis para muebles, en el navegador." />
     <title>Taller CAD</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-DRDVM0_C.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BXyZ8vhh.css">
+    <script type="module" crossorigin src="./assets/index-D_ODk62o.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-1clZgKe5.css">
   </head>
   <body>
     <header id="barra">
@@ -20,6 +20,14 @@
         <button data-accion="nuevo" title="Modelo nuevo (se puede deshacer)">Nuevo</button>
         <button data-accion="abrir" title="Abrir un archivo .tcad">Abrir</button>
         <button data-accion="guardar" title="Guardar en un archivo (Ctrl+S)">Guardar</button>
+        <div class="menu">
+          <button data-accion="exportar" aria-haspopup="true" aria-expanded="false" title="Exportar para otros programas (lo elegido, o todo)">Exportar ▾</button>
+          <div class="desplegable" id="menu-exportar" hidden>
+            <button data-exportar="stl" title="Para imprimir en 3D o abrir en cualquier programa 3D">STL (impresión 3D)</button>
+            <button data-exportar="obj" title="Cada pieza con su nombre, para Blender, SketchUp o FreeCAD">OBJ (Blender, SketchUp)</button>
+            <button data-exportar="dxf" title="Cada pieza acostada y en fila, una capa por material">DXF (CNC, piezas planas)</button>
+          </div>
+        </div>
         <span class="sep"></span>
         <button data-accion="deshacer" title="Deshacer (Ctrl+Z)">Deshacer</button>
         <button data-accion="rehacer" title="Rehacer (Ctrl+Y)">Rehacer</button>
@@ -102,6 +110,7 @@
           </div>
           <label class="ancho material-pieza">Material <select id="material-pieza"></select></label>
           <p id="aviso-espesor" class="aviso" hidden></p>
+          <p id="fila-veta" class="fila-veta" hidden><span>Veta: <b id="texto-veta"></b></span> <button type="button" data-accion="girarveta" title="La veta pasa a correr a lo ancho (o a lo largo). Importa para cortar: la pieza no se puede girar en la placa">Girar veta</button></p>
           <fieldset id="tapacanto" class="tapacanto">
             <legend>Tapacanto <small id="metros-canto"></small></legend>
             <label><input type="checkbox" data-canto="0" /> <span>Largo 1</span></label>
@@ -116,7 +125,7 @@
           <button data-eje="1" title="Alrededor del eje verde (Shift: al revés)"><i class="y"></i>Verde</button>
           <button data-eje="2" title="Alrededor del eje azul (Shift: al revés)"><i class="z"></i>Azul</button>
         </div>
-        <h2>Lista de piezas <small id="cuenta"></small></h2>
+        <h2>Lista de piezas <small id="cuenta"></small> <button type="button" class="chico" data-accion="mostrartodo" hidden>Mostrar todo</button></h2>
         <ol id="lista"></ol>
       </aside>
     </main>
@@ -136,6 +145,13 @@
       </div>
       <p id="cortes-totales" class="suave"></p>
       <p id="cortes-herrajes" class="suave" hidden></p>
+      <details class="uniones">
+        <summary>Perforaciones (minifix y tarugos)</summary>
+        <label class="material-actual" title="Cómo se unen las placas: suma minifix y tarugos a los herrajes y al presupuesto">Uniones <select id="modo-uniones"></select></label>
+        <ul id="cortes-uniones"></ul>
+        <p id="cortes-sin-uniones" class="suave" hidden>No hay placas que apoyen de canto sobre otra (los estantes van sobre soportes y no cuentan).</p>
+        <p id="cortes-nota-uniones" class="suave"></p>
+      </details>
       <div class="botones-cortes">
         <button data-accion="copiarcortes">Copiar</button>
         <button data-accion="csv">Descargar CSV</button>
