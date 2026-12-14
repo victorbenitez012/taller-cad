@@ -1,0 +1,44 @@
+Complementos de Taller CAD
+==========================
+
+Un complemento es un archivo .js (un módulo) que suma herramientas o acciones a Taller CAD,
+como las extensiones de SketchUp. Se instala desde el botón Complementos. Corre adentro de la
+página y puede cambiar el modelo: instalá solo los que hiciste vos o los de alguien de confianza.
+Queda guardado en ese navegador y nunca viaja en el link para compartir.
+
+Cabecera (al principio del archivo; @nombre es la única obligatoria):
+
+  // @nombre Taco y numerar
+  // @version 1.0
+  // @autor Tu nombre
+  // @descripcion Qué hace, en una línea.
+
+El archivo exporta una función que recibe «taller»:
+
+  export default function (taller) { ... }
+
+Lo que tiene «taller» (las medidas siempre en cm):
+
+  taller.herramienta({ id, nombre, ayuda, atajo, etiquetaMedidas,
+                       activar, desactivar, abajo, mover, arriba, tecla, escribir, cancelar })
+      Suma una herramienta a la barra. Las funciones reciben (ctx, e): ctx es el mismo contexto
+      que usan las herramientas de Taller CAD (ctx.doc, ctx.escena, ctx.ayuda, ctx.globo...) y
+      e tiene x, y, ndc, shift y ctrl. atajo: una letra que no use otra herramienta.
+
+  taller.accion(nombre, función, explicación)
+      Suma un botón en la ventana de Complementos.
+
+  taller.piezas()          copia de todas las piezas
+  taller.elegidas()        copia de las piezas elegidas
+  taller.elegir([ids])     elige esas piezas
+  taller.agregar({ desde: [x, y, z], hasta: [x, y, z], nombre, material, color, mueble }, ...)
+                           agrega cajas y devuelve sus ids (Ctrl+Z las saca)
+  taller.cambiar(piezas => piezasNuevas)
+                           cambia el modelo entero de una vez (Ctrl+Z lo deshace); lo que
+                           devuelve se revisa como un archivo .tcad
+  taller.ayuda(texto)      muestra un texto en la barra de ayuda
+  taller.medida('1,8 cm')  → [1.8] (o null)
+  taller.formatear(1.8)    → «1,8 cm» (en la unidad elegida)
+
+Ejes: rojo = x (ancho), verde = y (profundidad), azul = z (alto). Una pieza es una caja con
+min y max; las que tienen forma llevan «perfil». Mirá complemento-ejemplo.js.

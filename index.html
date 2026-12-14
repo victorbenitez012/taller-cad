@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-DJTjBE3p.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bqk1-oQj.css">
+    <script type="module" crossorigin src="./assets/index-DO8kA3HF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bx7RqSzF.css">
   </head>
   <body>
     <header id="barra">
@@ -75,6 +75,7 @@
         <button data-accion="presupuesto" title="Cuántas placas comprar y cuánto sale">Presupuesto</button>
         <button data-accion="planos" title="Planos con frente, planta y lateral acotados + lista de cortes y presupuesto, para imprimir o guardar en PDF (lo elegido, o todo)">Planos</button>
         <button data-accion="instalar" hidden title="Instalar Taller CAD como una app: ícono propio y anda sin internet">Instalar</button>
+        <button data-accion="complementos" title="Sumar herramientas y acciones hechas por vos o por otros (archivos .js)">Complementos</button>
         <button data-accion="bienvenida" title="Ejemplos para empezar y atajos de teclado">Ayuda</button>
         <a class="cafe" data-icono="cafe" href="https://cafecito.app/victorbenitez012" target="_blank" rel="noopener" title="¿Te sirvió? Invitame un cafecito">Cafecito</a>
         <label class="material-actual" title="Unidad para ver y escribir medidas (también podés escribir 18mm, 0,6m o 3/4&quot; sin cambiarla)">Unidad
@@ -333,6 +334,21 @@
         <button data-accion="armarreceta" class="principal">Armar</button>
         <button data-accion="cerrarclaude" class="cerrar">Cerrar</button>
       </div>
+    </dialog>
+
+    <dialog id="dialogo-complementos" aria-labelledby="titulo-complementos">
+      <h2 id="titulo-complementos">Complementos</h2>
+      <p class="suave">Un complemento es un programa que suma herramientas o acciones, como las extensiones de SketchUp. Corre adentro de esta página y puede cambiar tu modelo: instalá solo los que hiciste vos o los de alguien de confianza. Quedan en este navegador y no viajan en el link.</p>
+      <ul id="lista-complementos" class="lista-complementos"></ul>
+      <div id="acciones-complementos" class="botones-cortes"></div>
+      <p id="complementos-estado" class="suave"></p>
+      <div class="botones-cortes">
+        <button data-accion="instalarcomplemento" class="principal">Instalar complemento…</button>
+        <a class="boton-link" href="complemento-ejemplo.js" download>Bajar un ejemplo</a>
+        <a class="boton-link" href="complementos-LEEME.txt" target="_blank" rel="noopener">Cómo se hacen</a>
+        <button data-accion="cerrarcomplementos" class="cerrar">Cerrar</button>
+      </div>
+      <input type="file" id="archivo-complemento" accept=".js,.mjs,text/javascript" hidden />
     </dialog>
 
     <dialog id="dialogo-bienvenida" aria-labelledby="titulo-bienvenida">
