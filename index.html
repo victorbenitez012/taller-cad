@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-oHOwNp4L.js"></script>
+    <script type="module" crossorigin src="./assets/index-CsLggBgq.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-isglJdQo.css">
   </head>
   <body>
@@ -64,7 +64,8 @@
             <button data-ejes-normales title="Vuelve los ejes rojo, verde y azul al cero y sin girar (si los moviste con la herramienta Ejes)">Ejes en su lugar</button>
             <hr />
             <button data-escena-nueva title="Guarda esta vista con nombre (cámara, estilo y lo oculto) en una pestaña">Guardar escena</button>
-            <button data-sombras title="Sombras con el sol según la hora">Sombras</button>
+            <button data-sombras title="Sombras con el sol según el lugar, la fecha y la hora">Sombras</button>
+            <button data-terreno title="Un piso de pasto debajo de todo, para ver el mueble como en un patio o un jardín">Terreno</button>
             <button data-seccion title="Cortar el modelo con un plano para ver adentro">Plano de sección</button>
             <button data-persona title="Silueta de 170 cm al costado, para tener noción del tamaño">Persona de 170 cm</button>
             <button data-foto title="Una foto de la pared (o de la planta) del cliente para dibujar encima a escala">Foto de fondo</button>
@@ -105,7 +106,10 @@
         <div id="escenas" class="escenas" aria-label="Escenas guardadas"></div>
         <div id="barra-sombras" class="seccion arriba" hidden>
           <b>Sombras</b>
-          <label>Hora <input id="sombras-hora" type="range" min="6" max="19" step="0.25" value="15" /></label>
+          <label title="Ciudad, para calcular de dónde viene el sol">Lugar <select id="sombras-lugar"></select></label>
+          <label id="fila-sombras-coordenadas" hidden title="Latitud; longitud en grados (sur y oeste en negativo), por ejemplo «-38; -57,5»">Coordenadas <input id="sombras-coordenadas" maxlength="30" placeholder="-38; -57,5" /></label>
+          <label>Fecha <input id="sombras-fecha" type="date" /></label>
+          <label>Hora <input id="sombras-hora" type="range" min="5" max="21" step="0.25" value="15" /></label>
           <span id="sombras-texto"></span>
           <label title="Hacia dónde queda el norte en tu dibujo">Norte <select id="sombras-norte">
             <option value="0">Hacia el eje verde</option>
