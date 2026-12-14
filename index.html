@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Taller CAD: modelado 3D gratis para muebles, en el navegador." />
+    <title>Taller CAD</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-BCmPwE4i.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-U3VQue1c.css">
+  </head>
+  <body>
+    <header id="barra">
+      <div class="marca">
+        <svg viewBox="0 0 24 24" class="logo"><path d="M12 2 3 7v10l9 5 9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>
+        <span>Taller <b>CAD</b></span>
+      </div>
+      <nav class="acciones">
+        <button data-accion="nuevo" title="Modelo nuevo (se puede deshacer)">Nuevo</button>
+        <button data-accion="abrir" title="Abrir un archivo .tcad">Abrir</button>
+        <button data-accion="guardar" title="Guardar en un archivo (Ctrl+S)">Guardar</button>
+        <span class="sep"></span>
+        <button data-accion="deshacer" title="Deshacer (Ctrl+Z)">Deshacer</button>
+        <button data-accion="rehacer" title="Rehacer (Ctrl+Y)">Rehacer</button>
+        <span class="sep"></span>
+        <button data-accion="vertodo" title="Ver todo (Shift+Z)">Ver todo</button>
+        <div class="menu">
+          <button data-accion="camara" aria-haspopup="true" aria-expanded="false" title="Vistas y proyección">Cámara ▾</button>
+          <div class="desplegable" id="menu-camara" hidden>
+            <button data-vista="iso">Isométrica</button>
+            <button data-vista="arriba">Arriba</button>
+            <button data-vista="frente">Frente</button>
+            <button data-vista="derecha">Derecha</button>
+            <button data-vista="atras">Atrás</button>
+            <button data-vista="izquierda">Izquierda</button>
+            <button data-vista="abajo">Abajo</button>
+            <hr />
+            <button data-proyeccion="perspectiva">Perspectiva</button>
+            <button data-proyeccion="paralela">Paralela (sin deformar)</button>
+          </div>
+        </div>
+        <span class="sep"></span>
+        <button data-accion="despiece" aria-pressed="false" title="Separar las piezas para ver cómo se arma (solo para mirar)">Despiece</button>
+        <button data-accion="plantillas" title="Armar un mueble entero cargando medidas (alacena, bajo mesada, placard…)">Plantillas</button>
+        <label class="material-actual" title="Agrega un herraje al lado de lo elegido (no va a la lista de cortes, suma al presupuesto)">Herraje
+          <select id="agregar-herraje"><option value="">Agregar…</option></select>
+        </label>
+        <button data-accion="cortes" title="Lista de cortes: piezas, medidas y cantidades">Cortes</button>
+        <button data-accion="presupuesto" title="Cuántas placas comprar y cuánto sale">Presupuesto</button>
+        <button data-accion="planos" title="Planos con frente, planta y lateral acotados + lista de cortes y presupuesto, para imprimir o guardar en PDF (lo elegido, o todo)">Planos</button>
+        <button data-accion="bienvenida" title="Ejemplos para empezar y atajos de teclado">Ayuda</button>
+        <a class="cafe" data-icono="cafe" href="https://cafecito.app/victorbenitez012" target="_blank" rel="noopener" title="¿Te sirvió? Invitame un cafecito">Cafecito</a>
+        <label class="material-actual" title="Unidad para ver y escribir medidas (también podés escribir 18mm, 0,6m o 3/4&quot; sin cambiarla)">Unidad
+          <select id="unidad"></select>
+        </label>
+        <label class="material-actual" title="Material de la herramienta Placa (L)">Material
+          <select id="material-actual"></select>
+        </label>
+      </nav>
+      <input type="file" id="archivo" accept=".tcad,.json,application/json" hidden />
+    </header>
+
+    <main id="cuerpo">
+      <aside id="herramientas" aria-label="Herramientas"></aside>
+      <section id="vista">
+        <div id="editando" class="editando" hidden>Editando <b></b> · Esc o clic afuera para salir</div></section>
+      <aside id="panel">
+        <h2>Pieza</h2>
+        <div id="info-vacia" class="vacio">Elegí una pieza con Seleccionar (Espacio) para ver y cambiar sus medidas.</div>
+        <form id="info" hidden>
+          <label class="ancho">Nombre <input name="nombre" maxlength="80" /></label>
+          <fieldset>
+            <legend>Medidas (<span class="unidad">cm</span>)</legend>
+            <label><i class="x"></i>Ancho <input name="m0" inputmode="decimal" /></label>
+            <label><i class="y"></i>Prof. <input name="m1" inputmode="decimal" /></label>
+            <label><i class="z"></i>Alto <input name="m2" inputmode="decimal" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Posición (<span class="unidad">cm</span>)</legend>
+            <label><i class="x"></i>X <input name="p0" inputmode="decimal" /></label>
+            <label><i class="y"></i>Y <input name="p1" inputmode="decimal" /></label>
+            <label><i class="z"></i>Z <input name="p2" inputmode="decimal" /></label>
+          </fieldset>
+          <p id="equivalencia" class="equivalencia"></p>
+          <label class="ancho">Color <input type="color" name="color" /></label>
+        </form>
+        <div id="girar" class="girar" hidden>
+          <div class="bloque-mueble">
+            <label id="fila-nombre-mueble" class="ancho material-pieza" hidden>Mueble <input id="nombre-mueble" maxlength="80" /></label>
+            <button data-accion="agrupar" title="Juntar lo elegido en un mueble (Ctrl+G)">Hacer mueble</button>
+            <button data-accion="desagrupar" title="Dejar las piezas sueltas (Ctrl+Shift+G)">Desarmar</button>
+            <button data-accion="editarplantilla" title="Cambiar ancho, alto, estantes, puertas… y que se rearme">Cambiar medidas</button>
+          </div>
+          <label class="ancho material-pieza">Material <select id="material-pieza"></select></label>
+          <p id="aviso-espesor" class="aviso" hidden></p>
+          <fieldset id="tapacanto" class="tapacanto">
+            <legend>Tapacanto <small id="metros-canto"></small></legend>
+            <label><input type="checkbox" data-canto="0" /> <span>Largo 1</span></label>
+            <label><input type="checkbox" data-canto="1" /> <span>Largo 2</span></label>
+            <label><input type="checkbox" data-canto="2" /> <span>Corto 1</span></label>
+            <label><input type="checkbox" data-canto="3" /> <span>Corto 2</span></label>
+            <button type="button" data-cantos="todos">4 lados</button>
+            <button type="button" data-cantos="ninguno">Ninguno</button>
+          </fieldset>
+          <span>Girar 90°</span>
+          <button data-eje="0" title="Alrededor del eje rojo (Shift: al revés)"><i class="x"></i>Rojo</button>
+          <button data-eje="1" title="Alrededor del eje verde (Shift: al revés)"><i class="y"></i>Verde</button>
+          <button data-eje="2" title="Alrededor del eje azul (Shift: al revés)"><i class="z"></i>Azul</button>
+        </div>
+        <h2>Lista de piezas <small id="cuenta"></small></h2>
+        <ol id="lista"></ol>
+      </aside>
+    </main>
+
+    <footer id="estado">
+      <span id="ayuda"></span>
+      <label id="caja-medidas"><span id="etiqueta-medidas">Medidas</span><input id="medidas" autocomplete="off" spellcheck="false" /></label>
+    </footer>
+    <dialog id="dialogo-cortes" aria-labelledby="titulo-cortes">
+      <h2 id="titulo-cortes">Lista de cortes</h2>
+      <p class="suave">Largo = la medida mayor, ancho = la del medio, espesor = la menor. Las piezas iguales van juntas. Canto: cuántos lados largos (L) y cortos (C) llevan tapacanto.</p>
+      <div class="tabla-cortes">
+        <table>
+          <thead><tr><th>Pieza</th><th>Cant.</th><th>Largo</th><th>Ancho</th><th>Esp.</th><th>Material</th><th>Canto</th></tr></thead>
+          <tbody id="cortes-filas"></tbody>
+        </table>
+      </div>
+      <p id="cortes-totales" class="suave"></p>
+      <p id="cortes-herrajes" class="suave" hidden></p>
+      <div class="botones-cortes">
+        <button data-accion="copiarcortes">Copiar</button>
+        <button data-accion="csv">Descargar CSV</button>
+        <button data-accion="optimizador" title="Abre el Optimizador de placas con estas piezas cargadas: cuántas placas comprar y cómo cortarlas">Mandar al optimizador</button>
+        <span id="cortes-estado" class="suave"></span>
+        <button data-accion="cerrarcortes" class="cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dialogo-plantilla" aria-labelledby="titulo-plantilla">
+      <form id="form-plantilla" method="dialog">
+        <h2 id="titulo-plantilla">Plantillas de muebles</h2>
+        <label class="fila-plantilla">Mueble <select id="tipo-plantilla"></select></label>
+        <p id="desc-plantilla" class="suave"></p>
+        <div id="campos-plantilla" class="campos-plantilla"></div>
+        <p id="resumen-plantilla" class="suave"></p>
+        <p id="error-plantilla" class="aviso" hidden></p>
+        <div class="botones-cortes">
+          <button type="submit" id="armar-plantilla" class="principal">Armar</button>
+          <button type="button" data-accion="cerrarplantilla" class="cerrar">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dialogo-presupuesto" aria-labelledby="titulo-presupuesto">
+      <h2 id="titulo-presupuesto">Presupuesto</h2>
+      <p class="suave">Cargá los precios (quedan guardados en este navegador). Las placas son un estimado; para el plan de corte exacto, «Mandar al optimizador» en Cortes.</p>
+      <div class="tabla-cortes">
+        <table>
+          <thead><tr><th>Material</th><th>Placa (cm)</th><th>$ por placa</th><th>m²</th><th>Placas</th><th>Subtotal</th></tr></thead>
+          <tbody id="presu-filas"></tbody>
+        </table>
+      </div>
+      <div id="presu-herrajes" class="presu-extras" hidden></div>
+      <div class="presu-extras">
+        <label>Tapacanto $ por metro <input id="presu-canto" inputmode="decimal" /></label><span id="presu-canto-total"></span>
+        <label>Otros (herrajes, tornillos) $ <input id="presu-otros" inputmode="decimal" /></label><span id="presu-otros-total"></span>
+        <label>Mano de obra % <input id="presu-mano" inputmode="decimal" /></label><span id="presu-mano-total"></span>
+      </div>
+      <p id="presu-aviso" class="aviso" hidden></p>
+      <p class="presu-total">Total <b id="presu-total"></b> <small id="presu-materiales" class="suave"></small></p>
+      <div class="botones-cortes">
+        <button data-accion="copiarpresupuesto">Copiar para mandar</button>
+        <span id="presu-estado" class="suave"></span>
+        <button data-accion="cerrarpresupuesto" class="cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dialogo-bienvenida" aria-labelledby="titulo-bienvenida">
+      <h2 id="titulo-bienvenida">Bienvenido a Taller CAD</h2>
+      <p class="suave">Dibujá muebles de placa en 3D y sacá la lista de cortes y el presupuesto. Empezá con un ejemplo o con la hoja en blanco. Gratis, sin registrarse; por ahora anda mejor en computadora con mouse.</p>
+      <div class="inicios">
+        <button data-inicio="vacio"><b>Empezar vacío</b><span>Rectángulo (R) y Empujar (P), como en SketchUp</span></button>
+        <button data-inicio="alacena"><b>Alacena</b><span>60 × 70 × 30 cm, 2 puertas</span></button>
+        <button data-inicio="bajomesada"><b>Bajo mesada</b><span>80 × 82 × 55 cm, zócalo</span></button>
+        <button data-inicio="cajonera"><b>Cajonera</b><span>45 × 70 × 45 cm, 3 cajones</span></button>
+        <button data-inicio="placard"><b>Placard</b><span>120 × 240 × 60 cm, con división</span></button>
+        <button data-inicio="medidas"><b>Con mis medidas…</b><span>Elegís el mueble y cargás ancho, alto, estantes</span></button>
+      </div>
+      <h3>Atajos</h3>
+      <dl class="atajos">
+        <dt>Espacio</dt><dd>Seleccionar (Shift suma, recuadro elige varias)</dd>
+        <dt>R · L</dt><dd>Rectángulo · Placa con el material de arriba</dd>
+        <dt>P</dt><dd>Empujar/Tirar una cara</dd>
+        <dt>M · Q</dt><dd>Mover (Ctrl copia) · Rotar 90°</dd>
+        <dt>Números + Enter</dt><dd>Medida exacta mientras dibujás o movés</dd>
+        <dt>Ctrl+G</dt><dd>Hacer mueble; doble clic entra, Esc sale</dd>
+        <dt>Rueda · botón medio</dt><dd>Zoom · orbitar (derecho desplaza)</dd>
+        <dt>Ctrl+Z · Shift+Z</dt><dd>Deshacer · ver todo</dd>
+      </dl>
+      <div class="botones-cortes">
+        <span class="suave">Este cartel vuelve con el botón Ayuda. Hecho por <a href="https://victorbenitez012.github.io/" target="_blank" rel="noopener">Victor Benitez</a> · <a href="https://cafecito.app/victorbenitez012" target="_blank" rel="noopener">¿Te sirvió? Invitame un cafecito</a></span>
+        <button data-accion="cerrarbienvenida" class="cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
+    <div id="globo" hidden></div>
+    <!-- Contador de visitas oculto y sin datos personales (hits.sh): solo en github.io, y no cuenta con ?yo=1 -->
+    <p class="visitas" id="visitas"></p>
+    <script>if (location.hostname.endsWith("github.io") && !/[?&]yo=1/.test(location.search) && !navigator.webdriver && (() => { try { return localStorage.getItem("no-contar-visitas") !== "1"; } catch (e) { return true; } })()) document.getElementById("visitas").innerHTML = '<img src="https://hits.sh/victorbenitez012.github.io/taller-cad.svg?label=visitas&view=total" alt="" width="1" height="1">';</script>
+  </body>
+</html>
