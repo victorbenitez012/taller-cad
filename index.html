@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BOjyVhw0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BGyuD4QK.css">
+    <script type="module" crossorigin src="./assets/index-eax1mWaz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bd8TkY6B.css">
   </head>
   <body>
     <header id="barra">
@@ -51,6 +51,16 @@
             <hr />
             <button data-proyeccion="perspectiva">Perspectiva</button>
             <button data-proyeccion="paralela">Paralela (sin deformar)</button>
+            <hr />
+            <button data-estilo="sombreado" title="Con colores y vetas">Sombreado</button>
+            <button data-estilo="rayosx" title="Todo transparente: se ve adentro del mueble">Rayos X</button>
+            <button data-estilo="lineas" title="Solo los bordes, como un plano">Solo líneas</button>
+            <button data-estilo="monocromo" title="Todo blanco, para ver la forma">Monocromo</button>
+            <hr />
+            <button data-escena-nueva title="Guarda esta vista con nombre (cámara, estilo y lo oculto) en una pestaña">Guardar escena</button>
+            <button data-sombras title="Sombras con el sol según la hora">Sombras</button>
+            <button data-seccion title="Cortar el modelo con un plano para ver adentro">Plano de sección</button>
+            <button data-persona title="Silueta de 170 cm al costado, para tener noción del tamaño">Persona de 170 cm</button>
           </div>
         </div>
         <span class="sep"></span>
@@ -82,6 +92,31 @@
     <main id="cuerpo">
       <aside id="herramientas" aria-label="Herramientas"></aside>
       <section id="vista">
+        <div id="escenas" class="escenas" aria-label="Escenas guardadas"></div>
+        <div id="barra-sombras" class="seccion arriba" hidden>
+          <b>Sombras</b>
+          <label>Hora <input id="sombras-hora" type="range" min="6" max="19" step="0.25" value="15" /></label>
+          <span id="sombras-texto"></span>
+          <label title="Hacia dónde queda el norte en tu dibujo">Norte <select id="sombras-norte">
+            <option value="0">Hacia el eje verde</option>
+            <option value="90">Hacia el eje rojo</option>
+            <option value="180">Hacia atrás del verde</option>
+            <option value="270">Hacia atrás del rojo</option>
+          </select></label>
+          <button id="sombras-quitar" type="button">Quitar</button>
+        </div>
+        <div id="seccion" class="seccion" hidden>
+          <b>Sección</b>
+          <select id="seccion-eje" title="Desde dónde se corta">
+            <option value="1">De frente</option>
+            <option value="0">De costado</option>
+            <option value="2">De arriba</option>
+          </select>
+          <input id="seccion-valor" type="range" step="0.5" title="Dónde corta (arrastrá)" />
+          <span id="seccion-texto"></span>
+          <label title="Ver la otra mitad"><input id="seccion-invertir" type="checkbox" /> Al revés</label>
+          <button id="seccion-quitar" type="button">Quitar</button>
+        </div>
         <div id="editando" class="editando" hidden>Editando <b></b> · Esc o clic afuera para salir</div>
         <div id="tactil" class="tactil" aria-label="Teclas para el dedo">
           <button data-tecla="esc" title="Cancelar lo que estás haciendo o salir del mueble (Esc)">Esc</button>
@@ -95,6 +130,12 @@
         </div></section>
       <aside id="panel">
         <button id="asa" class="asa" type="button" aria-expanded="false"><span id="asa-texto">Pieza y lista de piezas</span><i aria-hidden="true"></i></button>
+        <details id="instructor" class="instructor">
+          <summary>Instructor · <b id="instructor-nombre"></b></summary>
+          <div id="instructor-dibujo"></div>
+          <ol id="instructor-pasos"></ol>
+          <p id="instructor-truco" class="suave"></p>
+        </details>
         <h2>Pieza</h2>
         <div id="info-vacia" class="vacio">Elegí una pieza con Seleccionar (Espacio) para ver y cambiar sus medidas.</div>
         <label class="opcion-anclar" title="Como en Inventor: la primera pieza o mueble queda fija y el resto se arma desde ella. Se suelta con «Soltar»."><input type="checkbox" id="anclar-primera" /> Anclar sola la primera pieza</label>
@@ -124,6 +165,7 @@
             <button data-accion="editarplantilla" title="Cambiar ancho, alto, estantes, puertas… y que se rearme">Cambiar medidas</button>
           </div>
           <label class="ancho material-pieza">Material <select id="material-pieza"></select></label>
+          <label class="ancho material-pieza" title="Para mostrar u ocultar por grupo (Etiquetas, abajo)">Etiqueta <select id="etiqueta-pieza"></select></label>
           <p id="aviso-espesor" class="aviso" hidden></p>
           <p id="fila-veta" class="fila-veta" hidden><span>Veta: <b id="texto-veta"></b></span> <button type="button" data-accion="girarveta" title="La veta pasa a correr a lo ancho (o a lo largo). Importa para cortar: la pieza no se puede girar en la placa">Girar veta</button></p>
           <fieldset id="tapacanto" class="tapacanto">
@@ -144,7 +186,7 @@
           <fieldset id="inclinar" class="forma">
             <legend>Inclinar <small id="texto-inclinar"></small></legend>
             <label>Alrededor del eje <select id="eje-inclinar"><option value="0">rojo</option><option value="1">verde</option><option value="2" selected>azul</option></select></label>
-            <label><input id="grados-inclinar" inputmode="decimal" placeholder="15" /> grados</label>
+            <label><input id="grados-inclinar" inputmode="decimal" value="15" /> grados</label>
             <button type="button" data-accion="inclinar" title="Gira cada pieza elegida sobre su centro. 0 la pone derecha. En Cortes sigue igual: se corta derecha">Inclinar</button>
           </fieldset>
           <span>Girar 90°</span>
@@ -152,6 +194,11 @@
           <button data-eje="1" title="Alrededor del eje verde (Shift: al revés)"><i class="y"></i>Verde</button>
           <button data-eje="2" title="Alrededor del eje azul (Shift: al revés)"><i class="z"></i>Azul</button>
         </div>
+        <details id="etiquetas" class="etiquetas">
+          <summary>Etiquetas (capas)</summary>
+          <div id="lista-etiquetas"></div>
+          <label><input type="checkbox" id="colorear-etiquetas" /> Colorear por etiqueta</label>
+        </details>
         <h2>Lista de piezas <small id="cuenta"></small> <button type="button" class="chico" data-accion="mostrartodo" hidden>Mostrar todo</button></h2>
         <ol id="lista"></ol>
       </aside>
