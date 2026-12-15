@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-CADpzGRm.js"></script>
+    <script type="module" crossorigin src="./assets/index-ruiibOFL.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DfDBD2-5.css">
   </head>
   <body>
@@ -168,6 +168,7 @@
         <h2>Pieza</h2>
         <div id="info-vacia" class="vacio">Elegí una pieza con Seleccionar (Espacio) para ver y cambiar sus medidas.</div>
         <label class="opcion-anclar" title="Como en Inventor: la primera pieza o mueble queda fija y el resto se arma desde ella. Se suelta con «Soltar»."><input type="checkbox" id="anclar-primera" /> Anclar sola la primera pieza</label>
+        <label class="material-actual opcion-uniones" title="Cómo se unen las placas (agujeros en el 3D, herrajes y presupuesto). Vale para todo el modelo.">Uniones <select id="modo-uniones-panel"></select></label>
         <form id="info" hidden>
           <label class="ancho">Nombre <input name="nombre" maxlength="80" /></label>
           <fieldset>
@@ -274,8 +275,8 @@
       <p id="cortes-totales" class="suave"></p>
       <p id="cortes-herrajes" class="suave" hidden></p>
       <details class="uniones">
-        <summary>Perforaciones (minifix y tarugos)</summary>
-        <label class="material-actual" title="Cómo se unen las placas: suma minifix y tarugos a los herrajes y al presupuesto">Uniones <select id="modo-uniones"></select></label>
+        <summary>Perforaciones (tornillos, minifix y tarugos)</summary>
+        <label class="material-actual" title="Cómo se unen las placas: suma tornillos, minifix o tarugos a los herrajes y al presupuesto">Uniones <select id="modo-uniones"></select></label>
         <label class="casilla-agujeros" title="Círculos donde van los agujeros. Con el mueble armado quedan tapados, como en la realidad: se ven con Despiece o con el ojito"><input type="checkbox" id="ver-agujeros" /> Ver los agujeros en el 3D (se ven mejor con Despiece)</label>
         <ul id="cortes-uniones"></ul>
         <p id="cortes-sin-uniones" class="suave" hidden>No hay placas que apoyen de canto sobre otra (los estantes van sobre soportes y no cuentan).</p>
