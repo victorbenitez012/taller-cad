@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-B0ytMO9P.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BQ9PDzH6.css">
+    <script type="module" crossorigin src="./assets/index-B-G0w8Gy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DfDBD2-5.css">
   </head>
   <body>
     <header id="barra">
@@ -85,9 +85,6 @@
         <button data-accion="complementos" title="Sumar herramientas y acciones hechas por vos o por otros (archivos .js)">Complementos</button>
         <button data-accion="bienvenida" title="Ejemplos para empezar y atajos de teclado">Ayuda</button>
         <a class="cafe" data-icono="cafe" href="https://cafecito.app/victorbenitez012" target="_blank" rel="noopener" title="¿Te sirvió? Invitame un cafecito">Cafecito</a>
-        <label class="material-actual" title="Unidad para ver y escribir medidas (también podés escribir 18mm, 0,6m o 3/4&quot; sin cambiarla)">Unidad
-          <select id="unidad"></select>
-        </label>
         <label class="material-actual" title="Idioma de la página">Idioma
           <select id="idioma" data-sin-traducir></select>
         </label>
@@ -262,6 +259,7 @@
 
     <footer id="estado">
       <span id="ayuda"></span>
+      <label id="caja-unidad" title="Unidad para ver y escribir medidas (también podés escribir 18mm, 0,6m, 3/4&quot; o 2' 6&quot; sin cambiarla)">Unidad <select id="unidad"></select></label>
       <label id="caja-medidas"><span id="etiqueta-medidas">Medidas</span><input id="medidas" autocomplete="off" spellcheck="false" /></label>
     </footer>
     <dialog id="dialogo-cortes" aria-labelledby="titulo-cortes">
