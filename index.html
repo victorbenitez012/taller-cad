@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BFRYaOK-.js"></script>
+    <script type="module" crossorigin src="./assets/index-BTqs8PHR.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-VFXusuZ9.css">
   </head>
   <body>
@@ -194,6 +194,7 @@
             <button data-accion="agrupar" title="Juntar lo elegido en un mueble (Ctrl+G)">Hacer mueble</button>
             <button data-accion="desagrupar" title="Dejar las piezas sueltas (Ctrl+Shift+G)">Desarmar</button>
             <button data-accion="componente" title="Hace componente este mueble: sus copias quedan vinculadas y lo que cambies en una cambia en todas">Hacer componente</button>
+            <button data-accion="calco" title="Pega una foto (logo, etiqueta, pantalla, teclas) sobre la cara de la pieza que estás mirando. Después la movés o la estirás como cualquier pieza">Pegar foto (calcomanía)</button><input id="archivo-calco" type="file" accept="image/*" hidden />
             <button data-accion="guardarbiblio" title="Guarda lo elegido (un objeto, un mueble) en Mi biblioteca de este navegador, para ponerlo en otros dibujos desde el menú Biblioteca">Guardar en mi biblioteca</button>
             <button data-accion="unico" title="Esta copia deja de estar vinculada a las otras: los cambios ya no pasan">Hacer único</button>
             <button data-accion="anclar" aria-pressed="false" title="Anclar (fijar): que no se mueva, gire ni borre sin querer. Copiarlo sí se puede">Anclar</button>
@@ -385,6 +386,8 @@
         <label><span id="material-espesor-texto">Espesor (cm)</span> <input id="material-espesor" inputmode="decimal" autocomplete="off" placeholder="1,8" /></label>
         <label>Color <input id="material-color" type="color" value="#8a6b4a" /></label>
         <label>Dibujo <select id="material-dibujo"><option value="">Liso</option><option value="madera">Madera (con veta)</option><option value="machimbre">Machimbre (tablas de 9 cm)</option><option value="marmol">Mármol</option><option value="granito">Granito</option></select></label>
+        <label title="Sacale una foto de frente a una muestra (o bajala de la página de la marca, por ejemplo Faplac) y se ve así en 3D">Foto (opcional) <input id="material-foto" type="file" accept="image/*" /></label>
+        <label title="Cuántos cm de ancho se ven en la foto: la imagen se repite cada esa medida">La foto mide (cm de ancho) <input id="material-cmfoto" inputmode="decimal" autocomplete="off" placeholder="60" /></label>
         <p id="material-error" class="aviso" hidden></p>
         <div class="botones-cortes">
           <button type="submit" class="principal">Agregar</button>
