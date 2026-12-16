@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-aTr3kEoJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CwBfjBTu.css">
+    <script type="module" crossorigin src="./assets/index-DYc2hH5Y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DwXE5QoE.css">
   </head>
   <body>
     <header id="barra">
@@ -123,6 +123,7 @@
           <b>Foto de fondo</b>
           <select id="foto-lugar" title="Dónde va la foto">
             <option value="pared">En la pared de atrás</option>
+            <option value="costado">En la pared del costado</option>
             <option value="suelo">En el suelo (planta)</option>
           </select>
           <button id="foto-elegir" type="button">Elegir foto</button>
@@ -440,7 +441,7 @@
     </dialog>
 
     <div id="globo" hidden></div>
-    <div id="sugerencia-botones" class="sugerencia-botones" hidden><button type="button" data-sug="girar" data-icono="girarlaterales" title="Pasa los laterales a los otros dos lados (Shift+Tab)">Girar laterales</button><button type="button" data-sug="armar" data-icono="armarcaja" class="principal" title="Arma la caja (Tab)">Armar</button><button type="button" data-sug="no" data-icono="descartar" title="No, gracias (Esc)">No</button></div>
+    <div id="sugerencia-botones" class="sugerencia-botones" hidden><button type="button" data-sug="girar" data-icono="girarlaterales" title="Pasa los laterales a los otros dos lados (Shift+Tab)">Girar laterales</button><button type="button" data-sug="armar" data-icono="armarcaja" class="principal" title="Arma la caja (Tab)">Armar</button><button type="button" data-sug="no" data-icono="descartar" title="No, gracias (Esc)">No</button></div>
     <!-- Contador de visitas oculto y sin datos personales (hits.sh): solo en github.io, y no cuenta con ?yo=1 -->
     <p class="visitas" id="visitas"></p>
     <script>if (location.hostname.endsWith("github.io") && !/[?&]yo=1/.test(location.search) && !navigator.webdriver && (() => { try { return localStorage.getItem("no-contar-visitas") !== "1"; } catch (e) { return true; } })()) document.getElementById("visitas").innerHTML = '<img src="https://hits.sh/victorbenitez012.github.io/taller-cad.svg?label=visitas&view=total" alt="" width="1" height="1">';</script>
