@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BANHQy0_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-WTyw_WWK.css">
+    <script type="module" crossorigin src="./assets/index-QBFfolpB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CPOsWoAR.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -84,6 +84,7 @@
         <label class="material-actual" title="Agrega un herraje o un componente (heladera, bacha, anafe, persona…) al lado de lo elegido. No van a la lista de cortes; los herrajes suman al presupuesto">Biblioteca
           <select id="agregar-herraje"><option value="">Agregar…</option></select>
         </label>
+        <button data-accion="revisar" title="Busca piezas que se pisan, que casi se tocan, en el aire, repetidas o que no salen de una placa, y arregla lo que está corrido por menos de 1 mm">Revisar</button>
         <button data-accion="cortes" title="Lista de cortes: piezas, medidas y cantidades">Cortes</button>
         <button data-accion="presupuesto" title="Cuántas placas comprar y cuánto sale">Presupuesto</button>
         <button data-accion="planos" title="Planos con frente, planta y lateral acotados + lista de cortes y presupuesto, para imprimir o guardar en PDF (lo elegido, o todo)">Planos</button>
@@ -181,15 +182,15 @@
           <label class="ancho">Nombre <input name="nombre" maxlength="80" /></label>
           <fieldset>
             <legend>Medidas (<span class="unidad">cm</span>)</legend>
-            <label><i class="x"></i>Ancho <input name="m0" inputmode="decimal" /></label>
-            <label><i class="y"></i>Prof. <input name="m1" inputmode="decimal" /></label>
-            <label><i class="z"></i>Alto <input name="m2" inputmode="decimal" /></label>
+            <label><i class="x"></i>Ancho <input name="m0" inputmode="decimal" autocomplete="off" /></label>
+            <label><i class="y"></i>Prof. <input name="m1" inputmode="decimal" autocomplete="off" /></label>
+            <label><i class="z"></i>Alto <input name="m2" inputmode="decimal" autocomplete="off" /></label>
           </fieldset>
           <fieldset>
             <legend>Posición (<span class="unidad">cm</span>)</legend>
-            <label><i class="x"></i>X <input name="p0" inputmode="decimal" /></label>
-            <label><i class="y"></i>Y <input name="p1" inputmode="decimal" /></label>
-            <label><i class="z"></i>Z <input name="p2" inputmode="decimal" /></label>
+            <label><i class="x"></i>X <input name="p0" inputmode="decimal" autocomplete="off" /></label>
+            <label><i class="y"></i>Y <input name="p1" inputmode="decimal" autocomplete="off" /></label>
+            <label><i class="z"></i>Z <input name="p2" inputmode="decimal" autocomplete="off" /></label>
           </fieldset>
           <p id="equivalencia" class="equivalencia"></p>
           <label class="ancho">Color <input type="color" name="color" /></label>
@@ -210,6 +211,7 @@
             <button data-accion="guardarbiblio" title="Guarda lo elegido (un objeto, un mueble) en Mi biblioteca de este navegador, para ponerlo en otros dibujos desde el menú Biblioteca">Guardar en mi biblioteca</button>
             <button data-accion="unico" title="Esta copia deja de estar vinculada a las otras: los cambios ya no pasan">Hacer único</button>
             <button data-accion="anclar" aria-pressed="false" title="Anclar (fijar): que no se mueva, gire ni borre sin querer. Copiarlo sí se puede">Anclar</button>
+            <button data-accion="atadas" title="Que una medida se mantenga sola: el estante de lateral a lateral, siempre al medio, o todo el mueble a su ancho, fondo y alto">Medidas atadas…</button>
             <button data-accion="editarplantilla" title="Cambiar ancho, alto, estantes, puertas… y que se rearme">Cambiar medidas</button>
           </div>
           <label class="ancho material-pieza">Material <select id="material-pieza"></select></label>
@@ -389,6 +391,16 @@
       </div>
       <p id="proyectos-estado" class="suave"></p>
       <ul id="lista-proyectos" class="lista-proyectos"></ul>
+    </dialog>
+
+    <dialog id="dialogo-revisar" aria-labelledby="titulo-revisar">
+      <h2 id="titulo-revisar">Revisar el modelo</h2>
+      <p id="revisar-estado" class="suave" aria-live="polite"></p>
+      <ul id="revisar-lista" class="imprimir-info revisar-lista"></ul>
+      <div class="botones-cortes">
+        <button data-accion="arreglartodo" class="principal" hidden title="Solo lo que está corrido por menos de 1 mm">Arreglar todo</button>
+        <button data-accion="cerrarrevisar" class="cerrar">Cerrar</button>
+      </div>
     </dialog>
 
     <dialog id="dialogo-claude" aria-labelledby="titulo-claude">
