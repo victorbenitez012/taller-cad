@@ -5,29 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#2b2824" />
     <meta name="description" content="Taller CAD: modelado 3D gratis para muebles, en el navegador." />
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="Cómo manejar Taller CAD con una IA" />
     <title>Taller CAD</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icono-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-Ckv00r7Y.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CFFnvIB1.css">
+    <script type="module" crossorigin src="./assets/index-rBz7miMH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-WTyw_WWK.css">
   </head>
   <body>
+    <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
     <header id="barra">
       <div class="marca">
         <svg viewBox="0 0 24 24" class="logo"><path d="M12 2 3 7v10l9 5 9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>
         <span>Taller <b>CAD</b></span>
       </div>
       <nav class="acciones">
-        <button data-accion="nuevo" title="Modelo nuevo (se puede deshacer)">Nuevo</button>
-        <button data-accion="abrir" title="Abrir un archivo .tcad">Abrir</button>
+        <button data-accion="proyectos" title="Todos tus modelos, con nombre y foto. El que está abierto se guarda solo">Proyectos</button>
+        <button data-accion="nuevo" title="Proyecto nuevo (el de ahora queda guardado en Proyectos)">Nuevo</button>
+        <button data-accion="abrir" title="Abrir un archivo .tcad, o una copia de tus proyectos">Abrir</button>
         <button data-accion="guardar" title="Guardar en un archivo (Ctrl+S)">Guardar</button>
         <div class="menu">
           <button data-accion="exportar" aria-haspopup="true" aria-expanded="false" title="Exportar para otros programas (lo elegido, o todo)">Exportar ▾</button>
           <div class="desplegable" id="menu-exportar" hidden>
-            <button data-exportar="stl" title="Para imprimir en 3D o abrir en cualquier programa 3D">STL (impresión 3D)</button>
+            <button data-accion="imprimir3d" title="Junta todo en un solo cuerpo, elige la escala para tu impresora y avisa si algo queda muy fino">Imprimir en 3D…</button>
+            <button data-exportar="stl" title="Las piezas como están, a tamaño real, para abrir en cualquier programa 3D">STL (otros programas 3D)</button>
             <button data-exportar="obj" title="Cada pieza con su nombre, para Blender, SketchUp o FreeCAD">OBJ (Blender, SketchUp)</button>
             <button data-exportar="glb" title="Con colores, en metros y Y para arriba: para juegos (Babylon, Three, Unity, Godot) y visores 3D. Cada pieza queda aparte, para poder moverla">GLB (juegos, con colores)</button>
             <button data-exportar="glbjunto" title="El mismo dibujo, pero todo lo del mismo color va junto: el juego lo dibuja mucho más rápido. Las piezas ya no se mueven por separado">GLB liviano (todo junto)</button>
@@ -272,6 +276,7 @@
 
     <footer id="estado">
       <span id="ayuda"></span>
+      <button type="button" id="soltar-aviso" class="chico" hidden>Soltar</button>
       <label id="caja-unidad" title="Unidad para ver y escribir medidas (también podés escribir 18mm, 0,6m, 3/4&quot; o 2' 6&quot; sin cambiarla)">Unidad <select id="unidad"></select></label>
       <label id="caja-medidas"><span id="etiqueta-medidas">Medidas</span><input id="medidas" autocomplete="off" spellcheck="false" /></label>
     </footer>
@@ -353,6 +358,36 @@
         <span id="compartir-estado" class="suave"></span>
         <button data-accion="cerrarcompartir" class="cerrar">Cerrar</button>
       </div>
+    </dialog>
+
+    <dialog id="dialogo-imprimir" aria-labelledby="titulo-imprimir">
+      <h2 id="titulo-imprimir">Imprimir en 3D</h2>
+      <div class="campos-plantilla">
+        <label>Cama de tu impresora <select id="imprimir-cama"></select></label>
+        <label>Cómo se apoya <select id="imprimir-apoyo"><option value="0">Parado, como está</option><option value="1">Acostado sobre la espalda</option><option value="2">Acostado de costado</option></select></label>
+        <label title="100 % es tamaño real. También podés escribir 1:10">Escala (% o 1:10) <input id="imprimir-escala" inputmode="text" autocomplete="off" /></label>
+        <label class="con-boton"><button type="button" data-accion="escalajusta">Que entre justo</button></label>
+      </div>
+      <ul id="imprimir-info" class="imprimir-info"></ul>
+      <p id="imprimir-estado" class="suave"></p>
+      <div class="botones-cortes envuelve">
+        <button data-accion="bajar3mf" class="principal" title="Trae las medidas bien puestas: es el que conviene">Bajar 3MF</button>
+        <button data-accion="bajarstl" title="Para programas viejos. Está en milímetros">Bajar STL</button>
+        <button data-accion="cerrarimprimir" class="cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dialogo-proyectos" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos">Mis proyectos</h2>
+      <p class="suave">El que está abierto se guarda solo. Quedan en este navegador: cada tanto, o para pasarlos a otro aparato, bajá una copia de todos.</p>
+      <div class="botones-cortes envuelve">
+        <button data-accion="proyectonuevo" class="principal">Proyecto nuevo</button>
+        <button data-accion="proyectoarchivo">Abrir un archivo</button>
+        <button data-accion="proyectocopia">Copia de todos</button>
+        <button data-accion="cerrarproyectos" class="cerrar">Cerrar</button>
+      </div>
+      <p id="proyectos-estado" class="suave"></p>
+      <ul id="lista-proyectos" class="lista-proyectos"></ul>
     </dialog>
 
     <dialog id="dialogo-claude" aria-labelledby="titulo-claude">

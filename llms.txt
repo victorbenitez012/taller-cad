@@ -1,0 +1,10 @@
+# Taller CAD
+
+Modelador 3D de muebles en el navegador, gratis y sin cuenta. Una IA lo maneja por texto, sin tocar botones.
+
+- Con acceso a la página (extensión de navegador, Playwright): ejecutar `window.tallerCad.ayuda()` y seguir lo que dice. Lo básico: `describir()`, `await armar(receta)`, `cambiar(filtro, cambio)`, `revisar()`, `foto()`.
+- Sin acceso: escribir una receta en JSON y dársela a la persona como link, `https://victorbenitez012.github.io/taller-cad/#receta=` + el JSON con encodeURIComponent.
+
+Ejemplo de receta: {"muebles": [{"plantilla": "alacena", "nombre": "Alacena cocina", "ancho": 80, "alto": 70, "prof": 30, "estantes": 1, "puertas": 2, "material": "mel18"}]}
+
+Todo en cm. x = derecha, y = hacia atrás, z = arriba. `window.tallerCad.pedido()` da el formato completo, con las plantillas y los materiales de esta versión.
