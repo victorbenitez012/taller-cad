@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BCNBdXf0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-jiqrCI-h.css">
+    <script type="module" crossorigin src="./assets/index-BAU0nvqY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-1tLm8W2C.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -104,6 +104,7 @@
       <input type="file" id="archivo-referencia" accept=".stl,.obj,model/stl,model/obj" hidden />
     </header>
 
+    <nav id="pestanas" aria-label="Modelos abiertos"></nav>
     <main id="cuerpo">
       <button id="manija-herramientas" class="manija-barra" type="button" aria-expanded="false" title="Ver todas las herramientas"><i></i></button>
       <aside id="herramientas" aria-label="Herramientas"></aside>
@@ -260,7 +261,7 @@
             <button type="button" data-accion="solido-transicion" title="Hace un solo bloque suave y curvo que pasa por las piezas elegidas, como cortes (loft): sirve para respaldos, almohadones y formas ergonómicas. Se puede deshacer">Transición suave</button>
             <button type="button" data-accion="solido-intersectar" title="Deja solo la parte de la primera que comparte con las otras">Intersectar</button>
           </fieldset>
-          <span>Girar 90°</span>
+          <label class="grados-girar" title="Los grados que quieras: 15, 30, -20… Todo lo elegido gira junto">Girar <input id="grados-girar" inputmode="text" maxlength="7" value="90" aria-label="Grados para girar" />°</label>
           <button data-eje="0" title="Alrededor del eje rojo (Shift: al revés)"><i class="x"></i>Rojo</button>
           <button data-eje="1" title="Alrededor del eje verde (Shift: al revés)"><i class="y"></i>Verde</button>
           <button data-eje="2" title="Alrededor del eje azul (Shift: al revés)"><i class="z"></i>Azul</button>
