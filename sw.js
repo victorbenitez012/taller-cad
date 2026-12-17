@@ -1,7 +1,7 @@
 // Taller CAD: service worker armado solo (no editar, sale de src/nucleo/instalable.ts)
-const CACHE = "taller-cad-1vvbeqm";
+const CACHE = "taller-cad-6mi8px";
 const PREFIJO = "taller-cad-";
-const ARCHIVOS = ["./","./assets/index-BGHaxPjV.js","./assets/GLTFExporter-CGZtH7fY.js","./assets/__vite-browser-external-dHOYXvWo.js","./assets/droid-sans-bold-Bu9sn6lE.js","./assets/liviano-D2T6lcle.js","./assets/manifold-DloR7K4w.js","./assets/manifold-DvSGFR2M.js","./assets/rolldown-runtime-Dl_DZoUm.js","./assets/index-BoiEWZ_Q.css","./assets/manifold-BjgfFrW-.wasm","./assets/trabajador-BqTXMDwb.js","./complemento-ejemplo.js","./complementos-LEEME.txt","./icono-180.png","./icono-192.png","./icono-512.png","./icono-maskable-512.png","./llms.txt","./manifest.webmanifest"];
+const ARCHIVOS = ["./","./assets/index-C3RaHoi1.js","./assets/GLTFExporter-CfaOwmMX.js","./assets/__vite-browser-external-dHOYXvWo.js","./assets/droid-sans-bold-Bu9sn6lE.js","./assets/liviano-DHPl3m6L.js","./assets/manifold-DloR7K4w.js","./assets/manifold-DpwFP1M7.js","./assets/rolldown-runtime-Dl_DZoUm.js","./assets/index-BoiEWZ_Q.css","./assets/manifold-BjgfFrW-.wasm","./assets/trabajador-CuN0xklt.js","./complemento-ejemplo.js","./complementos-LEEME.txt","./icono-180.png","./icono-192.png","./icono-512.png","./icono-maskable-512.png","./llms.txt","./manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });
