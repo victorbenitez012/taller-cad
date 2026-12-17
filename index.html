@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-CHfDB1mm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BnsPSLkk.css">
+    <script type="module" crossorigin src="./assets/index-G6j-YWe7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dp-7gy14.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -283,6 +283,17 @@
       <label id="caja-unidad" title="Unidad para ver y escribir medidas (también podés escribir 18mm, 0,6m, 3/4&quot; o 2' 6&quot; sin cambiarla)">Unidad <select id="unidad"></select></label>
       <label id="caja-medidas"><span id="etiqueta-medidas">Medidas</span><input id="medidas" autocomplete="off" spellcheck="false" /></label>
     </footer>
+    <dialog id="ventana-medidas" aria-labelledby="titulo-ventana-medidas">
+      <h2 id="titulo-ventana-medidas">Medidas</h2>
+      <div id="ventana-medidas-campos"></div>
+      <label class="fila-ventana-medidas">Unidad <select id="ventana-medidas-unidad"></select></label>
+      <p class="suave">La pieza cambia mientras escribís. Cambiar de unidad no redondea la pieza: por dentro se guarda con décimas de milímetro.</p>
+      <div class="botones-ventana-medidas">
+        <button type="button" data-ventana="cancelar">Cancelar</button>
+        <button type="button" data-ventana="ok" class="principal">OK</button>
+      </div>
+    </dialog>
+
     <dialog id="dialogo-cortes" aria-labelledby="titulo-cortes">
       <h2 id="titulo-cortes">Lista de cortes</h2>
       <p class="suave">Largo = la medida mayor, ancho = la del medio, espesor = la menor. Las piezas iguales van juntas. Canto: cuántos lados largos (L) y cortos (C) llevan tapacanto.</p>
