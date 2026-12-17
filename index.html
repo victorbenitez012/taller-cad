@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BAU0nvqY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1tLm8W2C.css">
+    <script type="module" crossorigin src="./assets/index-BGHaxPjV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BoiEWZ_Q.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -322,6 +322,24 @@
         <div class="botones-cortes">
           <button type="submit" id="armar-plantilla" class="principal">Armar</button>
           <button type="button" data-accion="cerrarplantilla" class="cerrar">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dialogo-barras" aria-labelledby="titulo-barras">
+      <form id="form-barras" method="dialog">
+        <h2 id="titulo-barras">Caños y perfiles</h2>
+        <p class="suave">Hierro por barra: suma a la lista de compra y al presupuesto, no a los cortes de placa.</p>
+        <div class="campos-plantilla">
+          <label>Qué es <select id="barra-familia"></select></label>
+          <label>Medida <select id="barra-medida"></select></label>
+          <label>Largo <input id="barra-largo" inputmode="decimal" maxlength="12" /></label>
+          <label>Cómo va <select id="barra-como"><option value="0">Acostado a lo ancho</option><option value="1">Acostado hacia el fondo</option><option value="2">Parado</option></select></label>
+        </div>
+        <p id="barra-datos" class="suave" aria-live="polite"></p>
+        <div class="botones-cortes">
+          <button type="submit" id="barra-poner" class="principal">Poner</button>
+          <button type="button" id="barra-cerrar" class="cerrar">Cancelar</button>
         </div>
       </form>
     </dialog>
