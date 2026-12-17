@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BrArSFhj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CPOsWoAR.css">
+    <script type="module" crossorigin src="./assets/index-BCNBdXf0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-jiqrCI-h.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -386,11 +386,22 @@
       <div class="botones-cortes envuelve">
         <button data-accion="proyectonuevo" class="principal">Proyecto nuevo</button>
         <button data-accion="proyectoarchivo">Abrir un archivo</button>
+        <button data-accion="guardarotro" title="Elegís nombre y carpeta; desde ahí, Guardar sigue en ese archivo (Ctrl+Mayús+S)">Guardar con otro nombre</button>
         <button data-accion="proyectocopia">Copia de todos</button>
         <button data-accion="cerrarproyectos" class="cerrar">Cerrar</button>
       </div>
       <p id="proyectos-estado" class="suave"></p>
       <ul id="lista-proyectos" class="lista-proyectos"></ul>
+    </dialog>
+
+    <dialog id="dialogo-cambios" aria-labelledby="titulo-cambios">
+      <h2 id="titulo-cambios">¿Guardar los cambios?</h2>
+      <p class="suave">Este modelo tiene cambios que no están en un archivo. Si seguís sin guardar, igual queda en Proyectos.</p>
+      <div class="botones-cortes envuelve">
+        <button type="button" value="guardar" class="principal">Guardar</button>
+        <button type="button" value="seguir">Seguir sin guardar</button>
+        <button type="button" value="" class="cerrar">Cancelar</button>
+      </div>
     </dialog>
 
     <dialog id="dialogo-revisar" aria-labelledby="titulo-revisar">
