@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-DtX1e2Go.js"></script>
+    <script type="module" crossorigin src="./assets/index-CNGYglcv.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-OR6sxoWC.css">
   </head>
   <body>
@@ -33,8 +33,9 @@
             <button data-accion="imprimir3d" title="Junta todo en un solo cuerpo, elige la escala para tu impresora y avisa si algo queda muy fino">Imprimir en 3D…</button>
             <button data-exportar="stl" title="Las piezas como están, a tamaño real, para abrir en cualquier programa 3D">STL (otros programas 3D)</button>
             <button data-exportar="obj" title="Cada pieza con su nombre, para Blender, SketchUp o FreeCAD">OBJ (Blender, SketchUp)</button>
-            <button data-exportar="glb" title="Con colores, en metros y Y para arriba: para juegos (Babylon, Three, Unity, Godot) y visores 3D. Cada pieza queda aparte, para poder moverla">GLB (juegos, con colores)</button>
+            <button data-exportar="glb" title="Con colores, en metros y Y para arriba: para juegos (Babylon, Three, Unity, Godot), Blender y visores 3D. Cada pieza queda aparte, para poder moverla">GLB (juegos, con colores)</button>
             <button data-exportar="glbjunto" title="El mismo dibujo, pero todo lo del mismo color va junto: el juego lo dibuja mucho más rápido. Las piezas ya no se mueven por separado">GLB liviano (todo junto)</button>
+            <button data-exportar="dae" title="Cada pieza como objeto aparte, con su nombre y su color, agrupada por mueble: para SketchUp (con suscripción) y Blender 4">DAE (SketchUp, con colores)</button>
             <button data-exportar="dxf" title="Cada pieza acostada y en fila, una capa por material, con los agujeros de las uniones">DXF (CNC, piezas planas)</button>
             <button data-exportar="step" title="Cada pieza como sólido exacto con su nombre, en mm: para FreeCAD, Fusion, SolidWorks o un taller CNC. Por ahora salen las piezas de caras planas">STEP (FreeCAD, Fusion, talleres)</button>
             <hr />
@@ -545,7 +546,7 @@
     </dialog>
 
     <div id="globo" hidden></div>
-    <div id="sugerencia-botones" class="sugerencia-botones" hidden><button type="button" data-sug="girar" data-icono="girarlaterales" title="Pasa los laterales a los otros dos lados (Shift+Tab)">Girar laterales</button><button type="button" data-sug="armar" data-icono="armarcaja" class="principal" title="Arma la caja (Tab)">Armar</button><button type="button" data-sug="no" data-icono="descartar" title="No, gracias (Esc)">No</button></div>
+    <div id="sugerencia-botones" class="sugerencia-botones" hidden><button type="button" data-sug="girar" data-icono="girarlaterales" title="Pasa los laterales a los otros dos lados (Shift+Tab)">Girar laterales</button><button type="button" data-sug="armar" data-icono="armarcaja" class="principal" title="Arma la caja (Tab)">Armar</button><button type="button" data-sug="no" data-icono="descartar" title="No, gracias (Esc)">No</button></div>
     <!-- Contador de visitas oculto y sin datos personales (hits.sh): solo en github.io, y no cuenta con ?yo=1 -->
     <p class="visitas" id="visitas"></p>
     <script>if (location.hostname.endsWith("github.io") && !/[?&]yo=1/.test(location.search) && !navigator.webdriver && (() => { try { return localStorage.getItem("no-contar-visitas") !== "1"; } catch (e) { return true; } })()) document.getElementById("visitas").innerHTML = '<img src="https://hits.sh/victorbenitez012.github.io/taller-cad.svg?label=visitas&view=total" alt="" width="1" height="1">';</script>
