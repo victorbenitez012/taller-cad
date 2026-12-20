@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-Ct0oTTb8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-OR6sxoWC.css">
+    <script type="module" crossorigin src="./assets/index-CsexsOXu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQlHx5QJ.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -74,6 +74,7 @@
             <hr />
             <button data-escena-nueva title="Guarda esta vista con nombre (cámara, estilo y lo oculto) en una pestaña">Guardar escena</button>
             <button data-sombras title="Sombras con el sol según el lugar, la fecha y la hora">Sombras</button>
+            <button data-foto-realista title="Una foto con luz suave, sombras y materiales de lo que estás viendo, para mostrar o mandar">Foto realista</button>
             <button data-terreno title="Un piso de pasto debajo de todo, para ver el mueble como en un patio o un jardín">Terreno</button>
             <button data-seccion title="Cortar el modelo con un plano para ver adentro">Plano de sección</button>
             <button data-persona title="Silueta de 170 cm al costado, para tener noción del tamaño">Persona de 170 cm</button>
@@ -437,6 +438,15 @@
       <ul id="lista-proyectos" class="lista-proyectos"></ul>
     </dialog>
 
+    <dialog id="dialogo-foto-realista" aria-labelledby="titulo-foto-realista">
+      <h2 id="titulo-foto-realista">Foto realista</h2>
+      <p class="suave">Desde donde estás mirando. Para otra, mové la cámara y volvé a tocar «Foto realista».</p>
+      <img id="foto-realista-img" alt="Foto realista del modelo" />
+      <div class="botones-cortes envuelve">
+        <button type="button" id="foto-realista-guardar" class="principal">Guardar</button>
+        <button type="button" id="foto-realista-cerrar" class="cerrar">Cerrar</button>
+      </div>
+    </dialog>
     <dialog id="dialogo-cambios" aria-labelledby="titulo-cambios">
       <h2 id="titulo-cambios">¿Guardar los cambios?</h2>
       <p class="suave">Este modelo tiene cambios que no están en un archivo. Si seguís sin guardar, igual queda en Proyectos.</p>
