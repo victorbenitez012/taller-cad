@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-CtxzwSRj.js"></script>
+    <script type="module" crossorigin src="./assets/index-Be5CpfVp.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CQlHx5QJ.css">
   </head>
   <body>
@@ -76,6 +76,7 @@
             <button data-sombras title="Sombras con el sol según el lugar, la fecha y la hora">Sombras</button>
             <button data-vista-adentro title="La cámara parada en la puerta del ambiente, a la altura de los ojos, mirando hacia adentro">Vista desde adentro</button>
             <button data-foto-realista title="Una foto con luz suave, sombras y materiales de lo que estás viendo, para mostrar o mandar">Foto realista</button>
+            <button data-foto-alta title="Como la foto realista, pero calcula la luz de verdad: sale mucho mejor y tarda un par de minutos. En el celular puede no aguantar">Foto de alta calidad</button>
             <button data-terreno title="Un piso de pasto debajo de todo, para ver el mueble como en un patio o un jardín">Terreno</button>
             <button data-seccion title="Cortar el modelo con un plano para ver adentro">Plano de sección</button>
             <button data-persona title="Silueta de 170 cm al costado, para tener noción del tamaño">Persona de 170 cm</button>
@@ -441,7 +442,8 @@
 
     <dialog id="dialogo-foto-realista" aria-labelledby="titulo-foto-realista">
       <h2 id="titulo-foto-realista">Foto realista</h2>
-      <p class="suave">Desde donde estás mirando. Para otra, mové la cámara y volvé a tocar «Foto realista».</p>
+      <p class="suave" id="foto-realista-ayuda">Desde donde estás mirando. Para otra, mové la cámara y volvé a tocar «Foto realista».</p>
+      <p class="suave" id="foto-realista-avance" hidden></p>
       <img id="foto-realista-img" alt="Foto realista del modelo" />
       <div class="botones-cortes envuelve">
         <button type="button" id="foto-realista-guardar" class="principal">Guardar</button>
