@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-o3tB6Pwm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-QMW__7PZ.css">
+    <script type="module" crossorigin src="./assets/index-Bdcx3m3b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ClhtPq96.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -27,6 +27,7 @@
         <button data-accion="nuevo" title="Proyecto nuevo (el de ahora queda guardado en Proyectos)">Nuevo</button>
         <button data-accion="abrir" title="Abrir un archivo .tcad, o una copia de tus proyectos">Abrir</button>
         <button data-accion="guardar" title="Guardar en un archivo (Ctrl+S)">Guardar</button>
+        <button data-accion="guardarcomo" title="Guarda una copia con otro nombre; el original queda como estaba y seguís en la copia (Ctrl+Mayús+S)">Guardar como</button>
         <div class="menu">
           <button data-accion="exportar" aria-haspopup="true" aria-expanded="false" title="Exportar para otros programas (lo elegido, o todo)">Exportar ▾</button>
           <div class="desplegable" id="menu-exportar" hidden>
@@ -441,7 +442,7 @@
       <div class="botones-cortes envuelve">
         <button data-accion="proyectonuevo" class="principal">Proyecto nuevo</button>
         <button data-accion="proyectoarchivo">Abrir un archivo</button>
-        <button data-accion="guardarotro" title="Elegís nombre y carpeta; desde ahí, Guardar sigue en ese archivo (Ctrl+Mayús+S)">Guardar con otro nombre</button>
+        <button data-accion="guardarotro" title="Guarda una copia con otro nombre; el original queda como estaba (Ctrl+Mayús+S)">Guardar como</button>
         <button data-accion="proyectocopia">Copia de todos</button>
         <button data-accion="cerrarproyectos" class="cerrar">Cerrar</button>
       </div>
@@ -459,6 +460,17 @@
         <button type="button" id="foto-realista-cerrar" class="cerrar">Cerrar</button>
       </div>
     </dialog>
+    <dialog id="dialogo-guardar-como" aria-labelledby="titulo-guardar-como">
+      <h2 id="titulo-guardar-como">Guardar como</h2>
+      <p class="suave">Se guarda una copia con otro nombre. El proyecto de ahora queda como estaba y seguís trabajando en la copia.</p>
+      <label class="ancho">Nombre <input id="nombre-guardar-como" maxlength="80" autocomplete="off" /></label>
+      <p id="aviso-guardar-como" class="aviso" hidden></p>
+      <div class="botones-cortes envuelve">
+        <button type="button" value="guardar" class="principal">Guardar copia</button>
+        <button type="button" value="" class="cerrar">Cancelar</button>
+      </div>
+    </dialog>
+
     <dialog id="dialogo-cambios" aria-labelledby="titulo-cambios">
       <h2 id="titulo-cambios">¿Guardar los cambios?</h2>
       <p class="suave">Este modelo tiene cambios que no están en un archivo. Si seguís sin guardar, igual queda en Proyectos.</p>
