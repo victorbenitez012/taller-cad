@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-Bdcx3m3b.js"></script>
+    <script type="module" crossorigin src="./assets/index-jtXNTqYY.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-ClhtPq96.css">
   </head>
   <body>
@@ -231,6 +231,7 @@
           <label class="ancho material-pieza">Material <select id="material-pieza"></select></label>
           <label class="ancho material-pieza" title="Para mostrar u ocultar por grupo (Etiquetas, abajo)">Etiqueta <select id="etiqueta-pieza"></select></label>
           <p id="aviso-espesor" class="aviso" hidden></p>
+          <p id="fila-bisagra" class="fila-veta" hidden><span>Bisagras: <b id="texto-bisagra"></b></span> <button type="button" data-accion="bisagraizq" title="Las bisagras van del lado izquierdo de la puerta: abre hacia la izquierda">A la izquierda</button> <button type="button" data-accion="bisagrader" title="Las bisagras van del lado derecho de la puerta: abre hacia la derecha">A la derecha</button></p>
           <p id="fila-veta" class="fila-veta" hidden><span>Veta: <b id="texto-veta"></b></span> <button type="button" data-accion="girarveta" title="La veta pasa a correr a lo ancho (o a lo largo). Importa para cortar: la pieza no se puede girar en la placa">Girar veta</button></p>
           <fieldset id="tapacanto" class="tapacanto">
             <legend>Tapacanto <small id="metros-canto"></small></legend>
@@ -240,6 +241,7 @@
             <label><input type="checkbox" data-canto="3" /> <span>Corto 2</span></label>
             <button type="button" data-cantos="todos">4 lados</button>
             <button type="button" data-cantos="ninguno">Ninguno</button>
+            <label class="ancho" title="Qué canto se pone: el PVC finito de siempre, el de 2 mm, ABS o perfil de aluminio. Sale así en la lista de cortes">Tipo <select id="tipo-canto"></select></label>
           </fieldset>
           <fieldset id="forma" class="forma">
             <legend>Forma <small id="texto-forma"></small></legend>
