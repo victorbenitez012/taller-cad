@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-kjyy7yyQ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CQlHx5QJ.css">
+    <script type="module" crossorigin src="./assets/index-BHmcpWZe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C2IyjXDz.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -254,12 +254,16 @@
           </fieldset>
           <fieldset id="vano" class="forma">
             <legend>Puerta o ventana <small id="texto-vano"></small></legend>
-            <label title="Desde la punta de la pared que queda más cerca del cero (rojo o verde) hasta el borde del hueco">Desde la punta <input id="desde-vano" inputmode="decimal" /></label>
-            <label>Ancho <input id="ancho-vano" inputmode="decimal" /> alto <input id="alto-vano" inputmode="decimal" /></label>
-            <label title="Del piso de la pared al borde de abajo del hueco. 0 = puerta">Antepecho <input id="antepecho-vano" inputmode="decimal" /> <small>(0 = puerta)</small></label>
+            <label><input type="radio" name="tipo-vano" value="puerta" checked /> Puerta</label>
+            <label><input type="radio" name="tipo-vano" value="ventana" /> Ventana</label>
+            <label title="Del hueco: de un costado al otro">Ancho <input id="ancho-vano" inputmode="decimal" /> <span class="unidad"></span></label>
+            <label title="Del hueco: de abajo a arriba">Alto <input id="alto-vano" inputmode="decimal" /> <span class="unidad"></span></label>
+            <label id="fila-antepecho" title="Del piso al borde de abajo de la ventana" hidden>Desde el piso <input id="antepecho-vano" inputmode="decimal" /> <span class="unidad"></span></label>
+            <label title="Desde la punta de la pared que queda más cerca del cero (rojo o verde) hasta el costado del hueco">Desde la punta de la pared <input id="desde-vano" inputmode="decimal" /> <span class="unidad"></span></label>
             <button type="button" data-accion="vano" title="Abre el hueco en la pared elegida. En Planos sale en la planta de obra, cortada a 1 m. Se puede deshacer">Abrir hueco</button>
             <button type="button" data-accion="vanomarco" title="Pone la puerta o ventana con su marco (y hoja o vidrio) y abre el hueco. Si después la movés, el hueco va con ella">Poner con marco</button>
             <button type="button" data-accion="cerrarvanos" title="Cierra todos los huecos de la pared elegida (vuelve a ser un rectángulo)">Cerrar huecos</button>
+            <small class="nota-vano">Vacío = la medida gris. Para agrandar un hueco con el mouse: Empujar/Tirar (P), tocá el costado o el borde de arriba del hueco y mové.</small>
           </fieldset>
           <fieldset id="inclinar" class="forma">
             <legend>Inclinar <small id="texto-inclinar"></small></legend>
