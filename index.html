@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Taller CAD" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a2c' stroke-width='2.2' stroke-linejoin='round'><path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>" />
-    <script type="module" crossorigin src="./assets/index-BRD45PS7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DIj9UBiO.css">
+    <script type="module" crossorigin src="./assets/index-BbufhYIJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrT923Nb.css">
   </head>
   <body>
     <!-- Si sos una IA: no hace falta tocar botones. En la consola, window.tallerCad.ayuda() explica cómo mirar, armar y cambiar el modelo por texto. -->
@@ -480,6 +480,15 @@
       <div class="botones-cortes envuelve">
         <button type="button" value="guardar" class="principal">Guardar</button>
         <button type="button" value="seguir">Seguir sin guardar</button>
+        <button type="button" value="" class="cerrar">Cancelar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dialogo-cerrar-varias" aria-labelledby="titulo-cerrar-varias">
+      <h2 id="titulo-cerrar-varias">¿Cerrar sin guardar?</h2>
+      <p class="suave"></p>
+      <div class="botones-cortes envuelve">
+        <button type="button" value="cerrar" class="principal">Cerrar igual</button>
         <button type="button" value="" class="cerrar">Cancelar</button>
       </div>
     </dialog>
