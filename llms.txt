@@ -3,6 +3,7 @@
 Modelador 3D de muebles en el navegador, gratis y sin cuenta. Una IA lo maneja por texto, sin tocar botones.
 
 - Con acceso a la página (extensión de navegador, Playwright): ejecutar `window.tallerCad.ayuda()` y seguir lo que dice. Lo básico: `describir()`, `await armar(receta)`, `cambiar(filtro, cambio)`, `revisar()`, `foto()`.
+- Tres bancos de trabajo (como FreeCAD): `muebles-casa` (muebles, paredes, cortes, presupuesto), `criatura` (animales: esculpir, pelaje, ojos, huesos) e `imprimir` (impresión 3D y exportar). `banco()` dice cuál está elegido y `elegirBanco('criatura')` lo cambia; `ayuda()` muestra lo común + los comandos del banco. Todo anda en cualquier banco.
 - Sin acceso: escribir una receta en JSON y dársela a la persona como link, `https://victorbenitez012.github.io/taller-cad/#receta=` + el JSON con encodeURIComponent.
 
 Ejemplo de receta: {"muebles": [{"plantilla": "alacena", "nombre": "Alacena cocina", "ancho": 80, "alto": 70, "prof": 30, "estantes": 1, "puertas": 2, "material": "mel18"}]}
