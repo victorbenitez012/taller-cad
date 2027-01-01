@@ -1,4 +1,4 @@
-import{ft as e,kt as t,v as n}from"./index-DBBLNdhZ.js";import{n as r,t as i}from"./Pass-CAUKC3G4.js";var a={name:`OutputShader`,uniforms:{tDiffuse:{value:null},toneMappingExposure:{value:1}},vertexShader:`
+import{ft as e,kt as t,v as n}from"./index-SdUi47ug.js";import{n as r,t as i}from"./Pass-BOngwR8H.js";var a={name:`OutputShader`,uniforms:{tDiffuse:{value:null},toneMappingExposure:{value:1}},vertexShader:`
 		precision highp float;
 
 		uniform mat4 modelViewMatrix;
